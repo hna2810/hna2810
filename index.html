@@ -121,6 +121,7 @@
 
   /* capability blocks */
   .cap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:72px}
+  .cap.four{grid-template-columns:repeat(4,1fr)}
   .cb{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:26px}
   .cb .ic{width:38px;height:38px;border-radius:10px;background:var(--acc-soft);display:grid;place-items:center;margin-bottom:16px}
   .cb .ic svg{width:20px;height:20px;stroke:var(--acc);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -268,7 +269,7 @@
     .hero .wrap{grid-template-columns:1fr}
     .hero-vis{height:380px}
     .sec-h{grid-template-columns:1fr;gap:12px}.sec-h p{justify-self:start}
-    .cap,.seo-grid{grid-template-columns:1fr 1fr}
+    .cap,.cap.four,.seo-grid{grid-template-columns:1fr 1fr}
     .sg:nth-child(3n){border-right:1px solid var(--line)}.sg:nth-child(2n){border-right:0}
     .sg:nth-last-child(-n+3){border-bottom:1px solid var(--line)}.sg:nth-last-child(-n+2){border-bottom:0}
     .flow{grid-template-columns:1fr 1fr}
@@ -285,7 +286,7 @@
     .bw.a{width:88%;height:230px}.bw.b{width:70%;height:180px}
     .ph{width:110px;height:220px;top:70px;left:50%}
     .vcard{left:0;bottom:-8px}.tf.t3{display:none}.tf.t2{top:96px}.tf.t1{left:6px;top:50px}
-    .proj,.cap,.seo-grid,.zc{grid-template-columns:1fr}
+    .proj,.cap,.cap.four,.seo-grid,.zc{grid-template-columns:1fr}
     .over{grid-template-columns:1fr 1fr}.ov{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)}.ov:nth-child(2n){border-right:0!important}.ov:nth-last-child(-n+2){border-bottom:0}
     .vrow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:42%;overflow-x:auto;padding-bottom:8px}
     .zcard.game{grid-template-columns:96px 1fr;gap:16px}.zcard.game img{width:96px;height:96px}
@@ -360,9 +361,9 @@
 
   /* số lớn ở đầu mỗi phần */
   body{counter-reset:sec}
-  #website,#seo,#ads,#zalo,#video,#ai{counter-increment:sec}
-  #website .sec-h,#seo .sec-h,#ads .sec-h,#zalo .sec-h,#video .sec-h,#ai .sec-h{position:relative}
-  #website .sec-h::before,#seo .sec-h::before,#ads .sec-h::before,#zalo .sec-h::before,#video .sec-h::before,#ai .sec-h::before{
+  #website,#seo,#ads,#zalo,#video,#ai,#automation{counter-increment:sec}
+  #website .sec-h,#seo .sec-h,#ads .sec-h,#zalo .sec-h,#video .sec-h,#ai .sec-h,#automation .sec-h{position:relative}
+  #website .sec-h::before,#seo .sec-h::before,#ads .sec-h::before,#zalo .sec-h::before,#video .sec-h::before,#ai .sec-h::before,#automation .sec-h::before{
     content:counter(sec,decimal-leading-zero);position:absolute;right:0;top:-34px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--line2);letter-spacing:-.05em;pointer-events:none}
   .sec-h h2{font-size:clamp(34px,4.4vw,60px);line-height:1.02}
   .sec-h p{position:relative;z-index:1}
@@ -395,7 +396,7 @@
   .contact .btn.g{border-color:#0d0d0c;color:#0d0d0c}
 
   @media (max-width:980px){
-    #website .sec-h::before,#seo .sec-h::before,#ads .sec-h::before,#zalo .sec-h::before,#video .sec-h::before,#ai .sec-h::before{font-size:96px;top:-20px}
+    #website .sec-h::before,#seo .sec-h::before,#ads .sec-h::before,#zalo .sec-h::before,#video .sec-h::before,#ai .sec-h::before,#automation .sec-h::before{font-size:96px;top:-20px}
     .ar::before{background:var(--acc)}.ar::after{border-top-color:var(--acc)}
   }
   @media (max-width:720px){
@@ -405,7 +406,7 @@
     .wall-t div{width:120px;height:240px}
     .band-t{font-size:19px}
     .stats b{font-size:24px}
-    #website .sec-h::before,#seo .sec-h::before,#ads .sec-h::before,#zalo .sec-h::before,#video .sec-h::before,#ai .sec-h::before{font-size:72px;top:-14px}
+    #website .sec-h::before,#seo .sec-h::before,#ads .sec-h::before,#zalo .sec-h::before,#video .sec-h::before,#ai .sec-h::before,#automation .sec-h::before{font-size:72px;top:-14px}
   }
   @media (prefers-reduced-motion:reduce){.wall-t,.band-t,.sticker svg{animation:none}}
 </style>
@@ -421,7 +422,7 @@
     <a href="#zalo">Zalo</a>
     <a href="#video">Video</a>
     <a href="#ai">AI agent</a>
-    <a href="#kinh-nghiem">Kinh nghiệm</a>
+    <a href="#automation">AI Automation</a>
   </div>
   <a href="#lien-he" class="btn p">Liên hệ</a>
 </div></nav>
@@ -569,9 +570,10 @@
     <a class="lp" href="https://homecaresausinh.com/hoptac/" target="_blank" rel="noopener"><div class="ph2"><img src="shots/m-hoptac.jpg" alt="" loading="lazy"></div><b>Hợp tác</b><span>Landing đối tác</span></a>
   </div>
 
-  <div class="cap">
+  <div class="cap four">
     <div class="cb rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div><h4>Custom theme</h4><p>Mỗi thương hiệu một giao diện riêng, không dùng theme mua sẵn. Nội dung thay được trong trang quản trị, hiển thị đẹp trên điện thoại.</p></div>
     <div class="cb rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3M4 20l7-7M10 4l10 10-3 3L7 7z"/></svg></div><h4>Custom plugin</h4><p>Tính năng bán hàng theo đúng nhu cầu: Flash Sale, freeship, gợi ý mua thêm, QR chuyển khoản, chèn sản phẩm vào bài viết, đồng bộ dữ liệu giữa các kênh.</p></div>
+    <div class="cb rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></div><h4>Code Shopify</h4><p>Tuỳ biến theme &amp; section bằng Liquid, kết nối Storefront/Admin GraphQL API, đồng bộ sản phẩm từ WooCommerce và tích hợp YouTube Shopping, Merchant Center.</p></div>
     <div class="cb rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h4>Tốc độ &amp; trải nghiệm</h4><p>Trang tải nhanh hơn mà không đổi giao diện: nén ảnh, cache, trì hoãn mã theo dõi. Bài blog dễ đọc với mục lục, bảng và FAQ.</p></div>
   </div>
   <div class="stack rv"><b>Công nghệ</b><div class="chips"><span>WordPress</span><span>WooCommerce</span><span>Elementor</span><span>ACF</span><span>PHP</span><span>JavaScript</span><span>HTML/CSS</span><span>MySQL</span><span>Shopify (Liquid, GraphQL)</span><span>Next.js</span><span>React / TypeScript</span><span>Git</span></div></div>
@@ -718,14 +720,18 @@
   </div>
 </div></section>
 
-<!-- KINH NGHIỆM -->
-<section id="kinh-nghiem"><div class="wrap">
-  <div class="sec-h rv"><div><span class="eyebrow">Kinh nghiệm</span><h2>Kinh nghiệm &amp; học vấn</h2></div></div>
-  <div class="xp">
-    <div class="xi rv"><time>03/2026 – 12/2026</time><div><h3>Home Care Việt Nam</h3><span>Marketing</span><p>Phụ trách marketing cho các thương hiệu Home Care, Bon Bon, Mommay: xây và vận hành website, SEO, Google Ads, Zalo OA &amp; Mini App, edit và sản xuất video, tự động hoá báo cáo bằng AI.</p></div></div>
-    <div class="xi rv"><time>04/2023 – 10/2023</time><div><h3>Bảo Phát</h3><span>Web Developer</span><p>Lập trình các custom widget cho custom theme riêng của công ty: xây dựng khối giao diện dùng lại được trên nhiều trang, dễ thay nội dung trong trang quản trị mà không cần sửa code, hiển thị tốt trên cả máy tính và điện thoại.</p></div></div>
-    <div class="xi rv"><time>2023</time><div><h3>Đại học Công nghiệp Hà Nội</h3><span>Học vấn</span></div></div>
+<!-- AI AUTOMATION -->
+<section id="automation"><div class="wrap">
+  <div class="sec-h rv">
+    <div><span class="eyebrow">AI Automation</span><h2>Quy trình tự động,<br>chạy ngầm 24/7.</h2></div>
+    <p>Thiết kế luồng tự động hoá kết hợp AI với Webhook và API: từ lúc có khách hàng mới, xử lý dữ liệu, đồng bộ đơn hàng đến gửi cảnh báo — giảm thao tác thủ công và hạn chế sai sót.</p>
   </div>
+  <div class="cap">
+    <div class="cb rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5L11 15.5M15.5 7.5L13 15.5M9 6h6"/></svg></div><h4>Workflow &amp; Webhook tự động</h4><p>Xây dựng luồng xử lý đa bước qua Webhook, API và lịch chạy định kỳ: tự động nhận lead từ form/landing, làm sạch dữ liệu và đẩy thẳng về CRM hoặc Google Sheets.</p></div>
+    <div class="cb rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></div><h4>AI xử lý &amp; phân loại</h4><p>Đưa LLM vào giữa quy trình để tóm tắt tin nhắn, phân loại nhu cầu khách hàng, gắn thẻ tự động và soạn bản nháp phản hồi trước khi chuyển cho nhân sự.</p></div>
+    <div class="cb rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><h4>Đồng bộ &amp; cảnh báo đa kênh</h4><p>Tự động đồng bộ sản phẩm, tồn kho, đơn hàng giữa Website, Shopify và Zalo OA; gửi thông báo tức thì qua Telegram, Zalo hoặc Email khi có đơn mới hay lỗi hệ thống.</p></div>
+  </div>
+  <div class="stack rv"><b>Công cụ</b><div class="chips"><span>n8n</span><span>Make</span><span>Webhook &amp; REST API</span><span>OpenAI / Gemini API</span><span>Google Apps Script</span><span>Cron / Automation</span><span>Zalo OA API</span><span>Shopify / WooCommerce</span></div></div>
 </div></section>
 
 <!-- LIÊN HỆ -->
